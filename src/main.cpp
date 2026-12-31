@@ -377,7 +377,7 @@ void drawAppIcon(lgfx::LovyanGFX& g, int id, int x, int y, bool sel) {
   if (sel) g.drawRoundRect(x + 1, y + 1, 70, 54, 7, TFT_WHITE);
   g.fillRoundRect(x + 20, y + 5, 32, 22, 6, accent);
   if (sel) g.drawRoundRect(x + 20, y + 5, 32, 22, 6, TFT_WHITE);
-  g.setTextDatum(middle_center); g.setFont(&fonts::Font1); g.setTextColor(TFT_BLACK, accent);
+  g.setTextDatum(middle_center); g.setFont(&fonts::Font0); g.setTextColor(TFT_BLACK, accent);
   g.drawString(badges[id], x + 36, y + 16);
   g.setTextColor(sel ? TFT_WHITE : 0xC618, bg); g.drawString(fitText(g, APP_NAME[id], 66), x + 36, y + 43);
 }
@@ -386,7 +386,7 @@ void drawQwertySprite(lgfx::LovyanGFX& g) {
   const char* keys = "QWERTYUIOPASDFGHJKLZXCVBNM";
   int kw = 28, kh = 19, startY = 122;
   g.fillRoundRect(4, startY - 4, 312, 76, 6, 0x0841); g.drawRoundRect(4, startY - 4, 312, 76, 6, 0x19E7);
-  g.setTextDatum(middle_center); g.setFont(&fonts::Font1);
+  g.setTextDatum(middle_center); g.setFont(&fonts::Font0);
   for (int i = 0; i < 26; i++) {
     int col = i % 10, row = i / 10, x = 8 + col * 31, y = startY + row * 22;
     bool active = (keys[i] == lastKey);
@@ -408,7 +408,7 @@ void drawLCD() {
   g.fillScreen(0x080C);
   g.fillRect(0, 0, 320, 24, 0x0C30); g.drawFastHLine(0, 24, 320, 0x19E7);
   g.drawFastHLine(0, 25, 320, enc1Atur ? 0xFD20 : 0x07FF);
-  g.setTextDatum(middle_left); g.setFont(&fonts::Font2); g.setTextColor(TFT_WHITE, 0x0C30);
+  g.setTextDatum(middle_left); g.setFont(&fonts::FreeSans9pt7b); g.setTextColor(TFT_WHITE, 0x0C30);
   g.drawString(app == APP_HOME ? "HOME" : ("< " + String(APP_NAME[app])), 8, 12);
   g.setTextDatum(middle_right); g.setTextColor(enc1Atur ? 0xFD20 : 0x07FF, 0x0C30);
   g.drawString(enc1Atur ? "ATUR" : "PILIH", 312, 12);
@@ -418,19 +418,19 @@ void drawLCD() {
   } else if (app == APP_GUITAR_FX || app == APP_BROWSER) {
     g.fillRoundRect(8, 31, 244, 24, 6, 0x10A3); g.drawRoundRect(8, 31, 244, 24, 6, 0x2945);
     g.fillRoundRect(258, 31, 54, 24, 6, kbOpen ? 0x07FF : 0x2945);
-    g.setTextDatum(middle_left); g.setFont(&fonts::Font2); g.setTextColor(TFT_WHITE, 0x10A3);
+    g.setTextDatum(middle_left); g.setFont(&fonts::FreeSans9pt7b); g.setTextColor(TFT_WHITE, 0x10A3);
     g.drawString(query.length() ? fitText(g, query, 230) : "Cari...", 14, 43);
-    g.setTextDatum(middle_center); g.setTextColor(kbOpen ? TFT_BLACK : TFT_WHITE, kbOpen ? 0x07FF : 0x2945);
+    g.setTextDatum(middle_center); g.setFont(&fonts::Font0); g.setTextColor(kbOpen ? TFT_BLACK : TFT_WHITE, kbOpen ? 0x07FF : 0x2945);
     g.drawString(kbOpen ? "TUTUP" : "KB", 285, 43);
     if (!kbOpen) {
       g.fillRoundRect(8, 63, 304, 133, 8, 0x0D16); g.drawRoundRect(8, 63, 304, 133, 8, 0x19E7);
       g.setTextDatum(middle_left); g.setFont(&fonts::FreeSansBold9pt7b); g.setTextColor(bypass ? 0xFFE0 : 0x07FF, 0x0D16);
       g.drawString(app == APP_GUITAR_FX ? ("P" + String(preset + 1) + " | " + (bypass ? "BYPASS" : "ACTIVE")) : ("WEB: " + fitText(g, query.length() ? query : "DSP S3", 230)), 18, 92);
-      g.setFont(&fonts::Font2); g.setTextColor(0xC618, 0x0D16);
+      g.setFont(&fonts::Font0); g.setTextColor(0xC618, 0x0D16);
       g.drawString("LVL:" + String(paramVal[0]) + " HI:" + String(paramVal[1]) + " MID:" + String(paramVal[2]) + " LO:" + String(paramVal[3]), 18, 136);
       g.drawString("COMP:" + String(paramVal[4]) + " GATE:" + String(paramVal[5]), 18, 164);
     } else {
-      g.setTextDatum(middle_left); g.setFont(&fonts::Font2); g.setTextColor(0x07FF, 0x080C);
+      g.setTextDatum(middle_left); g.setFont(&fonts::Font0); g.setTextColor(0x07FF, 0x080C);
       g.drawString(app == APP_GUITAR_FX ? ("P" + String(preset + 1) + " | " + fitText(g, query.length() ? query : "ALL", 210)) : ("WEB: " + fitText(g, query.length() ? query : "DSP S3", 210)), 10, 74);
       drawQwertySprite(g);
     }
@@ -439,152 +439,12 @@ void drawLCD() {
       int x = 10 + (i % 4) * 76, y = 33 + (i / 4) * 56; bool sel = (padSel == i);
       g.fillRoundRect(x, y, 70, 48, 7, sel ? 0x2945 : 0x0D16); g.drawRoundRect(x, y, 70, 48, 7, sel ? 0xFD20 : 0x19E7);
       if (sel) g.drawRoundRect(x + 1, y + 1, 68, 46, 6, TFT_WHITE);
-      g.setTextDatum(middle_center); g.setFont(&fonts::Font2); g.setTextColor(TFT_WHITE, sel ? 0x2945 : 0x0D16);
+      g.setTextDatum(middle_center); g.setFont(&fonts::Font0); g.setTextColor(TFT_WHITE, sel ? 0x2945 : 0x0D16);
       g.drawString("P" + String(i + 1) + " V" + String(padVol[i]), x + 35, y + 16);
       int barW = map(constrain(padVol[i], 0, 127), 0, 127, 0, 54);
       g.fillRoundRect(x + 8, y + 26, 54, 4, 2, 0x10A3);
       g.fillRoundRect(x + 8, y + 26, barW, 4, 2, sel ? 0xFD20 : 0x07FF);
-      g.setFont(&fonts::Font1); g.setTextColor(sel ? 0xFD20 : 0xC618, sel ? 0x2945 : 0x0D16);
+      g.setTextColor(sel ? 0xFD20 : 0xC618, sel ? 0x2945 : 0x0D16);
       g.drawString("S:" + String(padSens[i]), x + 35, y + 39);
     }
-    g.setTextDatum(middle_center); g.setFont(&fonts::Font2); g.setTextColor(0xFD20, 0x080C);
-    g.drawString(enc2Sens ? "ENC2: SENS" : "ENC2: PAD", 160, 162);
-  } else if (app == APP_SETTINGS || app == APP_FILE_MGR) {
-    for (int i = 0; i < 5; i++) {
-      int y = 32 + i * 31; bool sel = (listSel == i);
-      g.fillRoundRect(10, y, 300, 26, 6, sel ? 0x19E7 : 0x0D16);
-      if (sel) g.drawRoundRect(10, y, 300, 26, 6, 0x07FF);
-      g.setTextDatum(middle_left); g.setFont(&fonts::Font2); g.setTextColor(TFT_WHITE, sel ? 0x19E7 : 0x0D16);
-      g.drawString((app == APP_FILE_MGR ? "FILE #" : "SET #") + String(i + 1), 18, y + 13);
-    }
-  } else {
-    g.fillRoundRect(14, 42, 292, 146, 10, 0x0D16); g.drawRoundRect(14, 42, 292, 146, 10, 0x19E7);
-    g.setTextDatum(middle_center); g.setFont(&fonts::FreeSansBold9pt7b); g.setTextColor(0x07FF, 0x0D16);
-    g.drawString(APP_NAME[app], 160, 96);
-    g.setFont(&fonts::Font2); g.setTextColor(0xC618, 0x0D16);
-    g.drawString(app == APP_SPORTIFY ? ("TRACK #" + String(track) + (muted ? " MUTE" : "")) : ("P" + String(preset + 1) + (bypass ? " BYPASS" : " ACTIVE")), 160, 138);
-  }
-
-  if (millis() < toastUntil) {
-    g.fillRoundRect(46, 206, 228, 26, 8, 0x10A3); g.drawRoundRect(46, 206, 228, 26, 8, enc1Atur ? 0xFD20 : 0x07FF);
-    g.setTextDatum(middle_center); g.setFont(&fonts::Font2); g.setTextColor(TFT_WHITE, 0x10A3);
-    g.drawString(fitText(g, toast, 212), 160, 219);
-  }
-  if (spriteReady) frame.pushSprite(0, 0);
-}
-
-void sendCors() {
-  server.sendHeader("Access-Control-Allow-Origin", "*");
-  server.sendHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  server.sendHeader("Access-Control-Allow-Private-Network", "true");
-}
-
-void sendState() {
-  String j = "{\"app\":" + String(app) + ",\"appName\":\"" + String(APP_NAME[app]) +
-             "\",\"homeSel\":" + String(homeSel) + ",\"listSel\":" + String(listSel) +
-             ",\"preset\":" + String(preset) + ",\"bypass\":" + String(bypass ? "true" : "false") +
-             ",\"muted\":" + String(muted ? "true" : "false") + ",\"track\":" + String(track) +
-             ",\"enc1Mode\":\"" + String(enc1Atur ? "ATUR" : "PILIH") + "\",\"paramSel\":" + String(paramSel) +
-             ",\"enc2Active\":" + String(app == APP_DRUM ? "true" : "false") +
-             ",\"enc2Mode\":\"" + String(enc2Sens ? "SENS" : "PAD") + "\",\"padSel\":" + String(padSel) +
-             ",\"kbOpen\":" + String(kbOpen ? "true" : "false") +
-             ",\"query\":\"" + jsonEscape(query) + "\",\"toast\":\"" + jsonEscape(toast) + "\",";
-  j += "\"potVal\":["; for (int i = 0; i < 6; i++) { j += String(paramVal[i]); if (i < 5) j += ","; } j += "],";
-  j += "\"padVol\":["; for (int i = 0; i < 8; i++) { j += String(padVol[i]); if (i < 7) j += ","; } j += "],";
-  j += "\"padSens\":["; for (int i = 0; i < 8; i++) { j += String(padSens[i]); if (i < 7) j += ","; } j += "]}";
-  sendCors(); server.send(200, "application/json", j);
-}
-
-void setup() {
-  Serial.begin(115200);
-  loadPrefs();
-
-  pinMode(PIN_ENC1_A, INPUT_PULLUP); pinMode(PIN_ENC1_B, INPUT_PULLUP); pinMode(PIN_ENC1_SW, INPUT_PULLUP);
-  pinMode(PIN_ENC2_A, INPUT_PULLUP); pinMode(PIN_ENC2_B, INPUT_PULLUP); pinMode(PIN_ENC2_SW, INPUT_PULLUP);
-  pinMode(PIN_BTN_PREV, INPUT_PULLUP); pinMode(PIN_BTN_BYPASS, INPUT_PULLUP);
-  pinMode(PIN_BTN_NEXT, INPUT_PULLUP); pinMode(PIN_BTN_MODE, INPUT_PULLUP);
-  pinMode(PIN_MUX_S0, OUTPUT); pinMode(PIN_MUX_S1, OUTPUT); pinMode(PIN_MUX_S2, OUTPUT);
-
-  last1 = (digitalRead(PIN_ENC1_A) << 1) | digitalRead(PIN_ENC1_B);
-  last2 = (digitalRead(PIN_ENC2_A) << 1) | digitalRead(PIN_ENC2_B);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC1_A), isrEnc1, CHANGE);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC1_B), isrEnc1, CHANGE);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC2_A), isrEnc2, CHANGE);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC2_B), isrEnc2, CHANGE);
-
-  tft.init();
-  frame.setColorDepth(16);
-  spriteReady = frame.createSprite(320, 240);
-  drawBoot();
-  initI2S();
-
-  WiFi.softAP("SKY-DSP-S3-ULTRA", "12345678");
-  server.on("/", HTTP_GET, []() { sendCors(); server.send_P(200, "text/html", MONITOR_HTML); });
-  server.on("/api/state", HTTP_OPTIONS, []() { sendCors(); server.send(204); });
-  server.on("/api/action", HTTP_OPTIONS, []() { sendCors(); server.send(204); });
-  server.on("/api/state", sendState);
-  server.on("/api/action", []() {
-    String cmd = server.arg("cmd"); int val = server.arg("val").toInt();
-    if (cmd == "prev") onPrev();
-    else if (cmd == "next") onNext();
-    else if (cmd == "bypass") onBypass();
-    else if (cmd == "mode") { app = (app + 1) % 13; listSel = 0; kbOpen = false; lastKey = 0; setToast(APP_NAME[app]); }
-    else if (cmd == "home") { app = APP_HOME; kbOpen = false; lastKey = 0; setToast("HOME"); }
-    else if (cmd == "open_app") { app = constrain(val, 0, 12); listSel = 0; kbOpen = false; lastKey = 0; setToast(APP_NAME[app]); }
-    else if (cmd == "enc1_click") onEnc1Click();
-    else if (cmd == "enc1_turn") onEnc1Turn(val == 0 ? 1 : val);
-    else if (cmd == "enc2_click") onEnc2Click();
-    else if (cmd == "enc2_turn") onEnc2Turn(val == 0 ? 1 : val);
-    else if (cmd == "toggle_kb") { kbOpen = !kbOpen; dirty = true; }
-    else if (cmd == "search_char") {
-      String ch = server.arg("ch");
-      if (ch == "CLR") { query = ""; lastKey = 0; }
-      else if (ch == "BKSP" && query.length()) { query.remove(query.length() - 1); lastKey = 0; }
-      else if (ch == "TUTUP") { kbOpen = false; }
-      else if (query.length() < 16 && ch.length() > 0) { query += ch; lastKey = ch[0]; }
-      dirty = true;
-    }
-    sendState();
-  });
-  server.begin();
-  drawLCD();
-}
-
-void loop() {
-  unsigned long now = millis();
-  server.handleClient();
-  scanDrumPads();
-  flushPrefsIfDue(now);
-
-  noInterrupts(); int c1 = d1; d1 = 0; int c2 = d2; d2 = 0; interrupts();
-  if (abs(c1) >= 2) onEnc1Turn(c1 > 0 ? 1 : -1);
-  if (abs(c2) >= 2) onEnc2Turn(c2 > 0 ? 1 : -1);
-
-  static unsigned long lastPot = 0;
-  if (now - lastPot > 35) {
-    lastPot = now;
-    static int ch = 0;
-    int prevV = paramVal[ch];
-    int curV = readMuxPotFiltered(ch);
-    if (abs(curV - prevV) >= 2) dirty = true;
-    ch++;
-    if (ch >= 6) { ch = 0; potHistIdx = (potHistIdx + 1) % 4; }
-  }
-
-  if (btnPressedEdge(btnPrev, now))   onPrev();
-  if (btnPressedEdge(btnBypass, now)) onBypass();
-  if (btnPressedEdge(btnNext, now))   onNext();
-  if (btnPressedEdge(btnMode, now))   { app = (app + 1) % 13; listSel = 0; kbOpen = false; lastKey = 0; setToast(APP_NAME[app]); }
-  if (btnPressedEdge(btnEnc1Sw, now)) onEnc1Click();
-  if (btnPressedEdge(btnEnc2Sw, now)) onEnc2Click();
-
-  static unsigned long lastUi = 0;
-  if (now - lastUi >= 50) {
-    lastUi = now;
-    if (dirty || (toastUntil > 0 && now >= toastUntil)) {
-      if (toastUntil > 0 && now >= toastUntil) toastUntil = 0;
-      dirty = false;
-      drawLCD();
-    }
-  }
-}
+    g.setTextDatum(middle_center); g.setFont(&fonts::FreeSa
